@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recommendations Block Test</title>
+    <link rel="stylesheet" href="styles/styles.css">
+    <link rel="stylesheet" href="blocks/recommendations/recommendations.css">
+</head>
+<body class="appear">
+    <main>
+        <div class="section">
+            <div>
+                <h1>Learning Recommendations</h1>
+                <p>Personalized learning recommendations based on your profile and interests.</p>
+                
+                <!-- Recommendations Block -->
+                <div class="recommendations block" data-block-name="recommendations">
+                    <!-- Block content will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script type="module">
+        // Import and initialize the recommendations block
+        import decorate from './blocks/recommendations/recommendations.js';
+        
+        // Find and decorate the recommendations block
+        document.addEventListener('DOMContentLoaded', () => {
+            const recommendationsBlock = document.querySelector('.recommendations.block');
+            if (recommendationsBlock) {
+                decorate(recommendationsBlock);
+            }
+        });
+
+        // Mock ALM authentication for testing
+        // In a real implementation, this would come from your authentication system
+        localStorage.setItem('alm_access_token', 'mock_token_for_testing');
+    </script>
+</body>
+</html>

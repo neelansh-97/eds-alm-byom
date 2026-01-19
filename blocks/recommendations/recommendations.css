@@ -1,0 +1,210 @@
+.recommendations > ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-gap: 24px;
+}
+
+.recommendations > ul > li {
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  background-color: var(--background-color);
+  overflow: hidden;
+  position: relative;
+  transition: box-shadow 0.3s ease;
+}
+
+.recommendations > ul > li:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.recommendations .recommendation-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  position: relative;
+}
+
+.recommendations .recommendation-header {
+  position: absolute;
+  top: 12px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 2;
+}
+
+.recommendations .recommendation-type {
+  background-color: rgba(255, 255, 255, 0.9);
+  padding: 4px 12px;
+  border-radius: 4px;
+  font-size: var(--body-font-size-xs);
+  font-weight: 500;
+  color: var(--text-color);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.recommendations .recommendation-menu {
+  background-color: rgba(255, 255, 255, 0.9);
+  border: none;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 18px;
+  color: var(--text-color);
+}
+
+.recommendations .recommendation-menu:hover {
+  background-color: rgba(255, 255, 255, 1);
+}
+
+.recommendations .recommendation-content {
+  padding: 60px 24px 24px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  min-height: 200px;
+}
+
+.recommendations .recommendation-icon {
+  width: 80px;
+  height: 80px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.recommendations .recommendation-icon svg {
+  width: 100%;
+  height: 100%;
+  fill: rgba(255, 255, 255, 0.8);
+}
+
+.recommendations .recommendation-title {
+  font-size: var(--heading-font-size-s);
+  font-weight: 600;
+  color: white;
+  margin: 0 0 8px 0;
+  line-height: 1.3;
+}
+
+.recommendations .recommendation-category {
+  font-size: var(--body-font-size-s);
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0 0 20px 0;
+  font-weight: 400;
+}
+
+.recommendations .recommendation-footer {
+  padding: 16px 24px;
+  background-color: rgba(255, 255, 255, 0.95);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+}
+
+.recommendations .recommendation-skills {
+  display: flex;
+  align-items: center;
+  font-size: var(--body-font-size-xs);
+  color: var(--text-color);
+}
+
+.recommendations .recommendation-skills .icon {
+  width: 16px;
+  height: 16px;
+  margin-right: 8px;
+}
+
+.recommendations .recommendation-skills .icon svg {
+  fill: var(--text-color);
+}
+
+/* Card background colors */
+.recommendations > ul > li:nth-child(6n+1) .recommendation-content {
+  background: linear-gradient(135deg, #b8a8a0 0%, #a89690 100%);
+}
+
+.recommendations > ul > li:nth-child(6n+2) .recommendation-content {
+  background: linear-gradient(135deg, #6b8a8c 0%, #5a7a7c 100%);
+}
+
+.recommendations > ul > li:nth-child(6n+3) .recommendation-content {
+  background: linear-gradient(135deg, #8a7a8c 0%, #7a6a7c 100%);
+}
+
+.recommendations > ul > li:nth-child(6n+4) .recommendation-content {
+  background: linear-gradient(135deg, #7a7a7a 0%, #6a6a6a 100%);
+}
+
+.recommendations > ul > li:nth-child(6n+5) .recommendation-content {
+  background: linear-gradient(135deg, #6b8a8c 0%, #5a7a7c 100%);
+}
+
+.recommendations > ul > li:nth-child(6n+6) .recommendation-content {
+  background: linear-gradient(135deg, #7a7a7a 0%, #6a6a6a 100%);
+}
+
+/* Responsive design */
+@media (width >= 768px) {
+  .recommendations > ul {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (width >= 1024px) {
+  .recommendations > ul {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Loading state */
+.recommendations.loading {
+  opacity: 0.6;
+}
+
+.recommendations.loading::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 40px;
+  height: 40px;
+  margin: -20px 0 0 -20px;
+  border: 3px solid #f3f3f3;
+  border-top: 3px solid var(--link-color);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Error state */
+.recommendations.error {
+  text-align: center;
+  padding: 40px;
+  color: var(--text-color);
+}
+
+.recommendations.error::before {
+  content: '⚠️';
+  display: block;
+  font-size: 48px;
+  margin-bottom: 16px;
+}
